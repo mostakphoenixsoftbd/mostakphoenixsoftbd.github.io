@@ -4,7 +4,7 @@ window.SITE = {
   name: "Mostak Ahmed",
   role: ["Additional Director, ICT Cell", "University of Dhaka"],
   tagline: "Trustworthy Health AI · Federated Learning · Explainable AI",
-  photo: "", // put a picture at images/photo.jpg, then set this to "images/photo.jpg"
+  photo: "https://ssl.du.ac.bd/storage/private/fontView/assets/faculty_image/image_4322.jpg", // or add images/photo.jpg and use "images/photo.jpg"
   email: "mostak@du.ac.bd",
   // Short headline and summary at the top of the home page.
   headline: "Leading digital systems at the University of Dhaka. Researching AI that clinicians can trust.",
