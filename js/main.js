@@ -25,7 +25,7 @@
 
   const views = {
     home: () => `
-      ${band("About", `<div class="prose">${S.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>`)}
+      <div class="prose">${S.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
       ${band("Research", `<p class="statement">${esc(S.agenda)}</p>${federation}
         <ul class="columns">${S.interests.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`)}
       ${band("Selected work", projects(S.projects.filter(p => p.featured)) + `<p><a class="arrow" href="projects.html">All projects</a></p>`)}
@@ -55,25 +55,22 @@
   };
 
   const nav = [["home", "index.html", "Home"], ["publications", "publications.html", "Publications"], ["projects", "projects.html", "Projects"], ["resume", "resume.html", "Resume"], ["contact", "contact.html", "Contact"]];
-  const portrait = S.photo ? `<img class="portrait" src="${esc(S.photo)}" alt="Portrait of ${esc(S.name)}">`
-    : "";
-  const masthead = page === "home"
-    ? `<div class="hero"><div class="wrap">
-        <div><p class="title">${S.role.map(esc).join(", ")}</p><h1>${esc(S.name)}</h1>
-          <p class="headline">${esc(S.headline)}</p><p class="tagline">${esc(S.tagline)}</p>
-          <p class="actions"><a class="button" href="resume.html">View resume</a><a class="button ghost" href="contact.html">Get in touch</a></p></div>
-        ${portrait}</div></div>
-      <dl class="figures wrap">${S.figures.map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>`
-    : `<div class="hero slim"><div class="wrap"><h1>${nav.find(n => n[0] === page)[2]}</h1></div></div>${page === "resume" ? `<p class="printname wrap">${esc(S.name)} · ${esc(S.role.join(", "))} · ${esc(S.email)}</p>` : ""}`;
+  const portrait = S.photo ? `<img class="portrait" src="${esc(S.photo)}" width="170" height="200" alt="Portrait of ${esc(S.name)}">` : "";
+  const current = nav.find(n => n[0] === page);
+  const intro = page === "home"
+    ? `<h1>About</h1><p class="headline">${esc(S.headline)}</p><p class="tagline">${esc(S.tagline)}</p>
+      <dl class="figures">${S.figures.map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>`
+    : `<h1>${current[2]}</h1>${page === "resume" ? `<p class="printname">${esc(S.name)} · ${esc(S.role.join(", "))} · ${esc(S.email)}</p>` : ""}`;
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
     <header><div class="wrap"><a class="brand" href="index.html">${esc(S.name)}</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav">${nav.map(([id, url, label]) => `<a href="${url}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></div></header>
-    <main id="main">${masthead}
-    <div class="wrap content">${views[page]()}</div></main>
-    <footer><div class="wrap"><div><p class="brand">${esc(S.name)}</p><p>${S.role.map(esc).join(", ")}<br>${esc(S.location)}</p></div>
-      <ul>${S.links.map(l => `<li>${ext(...l)}</li>`).join("")}</ul>
-      <p class="copy">© ${new Date().getFullYear()} ${esc(S.name)}</p></div></footer>`;
+    <div class="wrap shell">
+      <aside>${portrait}<p class="name">${esc(S.name)}</p><p class="title">${S.role.map(esc).join("<br>")}</p><p class="place">${esc(S.location)}</p>
+        <ul><li><a href="resume.html">Curriculum vitae</a></li>${S.links.map(l => `<li>${ext(...l)}</li>`).join("")}</ul></aside>
+      <main id="main" class="content">${intro}${views[page]()}</main>
+    </div>
+    <footer><div class="wrap"><p class="copy">© ${new Date().getFullYear()} ${esc(S.name)}</p></div></footer>`;
 
   const menu = document.getElementById("menu");
   menu.addEventListener("click", () => menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true"));
