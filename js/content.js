@@ -21,7 +21,7 @@ window.SITE = {
   links: [
     ["Email", "mailto:mostak@du.ac.bd"],
     ["GitHub", "https://github.com/mostakphoenixsoftbd"],
-    ["LinkedIn", "https://www.linkedin.com/in/mostak-ahmed/"],
+    ["LinkedIn", "https://www.linkedin.com/in/mostak-ahmeddu/"],
     ["ORCID", "https://orcid.org/0009-0001-5548-6461"],
     ["DU profile", "https://www.du.ac.bd/faculty/faculty_details/ictcell/4322"]
   ],

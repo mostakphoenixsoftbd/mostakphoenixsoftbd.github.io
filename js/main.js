@@ -55,7 +55,9 @@
   };
 
   const nav = [["home", "index.html", "Home"], ["publications", "publications.html", "Publications"], ["projects", "projects.html", "Projects"], ["resume", "resume.html", "Resume"], ["contact", "contact.html", "Contact"]];
-  const portrait = S.photo ? `<img class="portrait" src="${esc(S.photo)}" width="170" height="200" alt="Portrait of ${esc(S.name)}">` : "";
+  const icons = { "Curriculum Vitae": "fa-solid fa-file-pdf", "Google Scholar": "fa-solid fa-graduation-cap", Email: "fa-solid fa-envelope", LinkedIn: "fa-brands fa-linkedin", ORCID: "fa-brands fa-orcid", GitHub: "fa-brands fa-github", "DU profile": "fa-solid fa-building-columns" };
+  const profileLink = ([label, url]) => `<li><i class="${icons[label] || "fa-solid fa-link"}" aria-hidden="true"></i>${ext(label === "Email" ? S.email : label, url)}</li>`;
+  const portrait = S.photo ? `<img class="portrait" src="${esc(S.photo)}" width="190" height="200" alt="Portrait of ${esc(S.name)}">` : "";
   const current = nav.find(n => n[0] === page);
   const intro = page === "home"
     ? `<h1>About</h1><p class="headline">${esc(S.headline)}</p><p class="tagline">${esc(S.tagline)}</p>
@@ -66,8 +68,9 @@
       <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav">${nav.map(([id, url, label]) => `<a href="${url}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></div></header>
     <div class="wrap shell">
-      <aside>${portrait}<p class="name">${esc(S.name)}</p><p class="title">${S.role.map(esc).join("<br>")}</p><p class="place">${esc(S.location)}</p>
-        <ul><li><a href="resume.html">Curriculum vitae</a></li>${S.links.map(l => `<li>${ext(...l)}</li>`).join("")}</ul></aside>
+      <aside>${portrait}<p class="name">${esc(S.name)}</p><p class="title">${S.role.map(esc).join("<br>")}</p>
+        <ul>${[["Curriculum Vitae", "resume.html"], ...S.links].map(profileLink).join("")}</ul>
+        <p class="place">${esc(S.location)}</p></aside>
       <main id="main" class="content">${intro}${views[page]()}</main>
     </div>
     <footer><div class="wrap"><p class="copy">© ${new Date().getFullYear()} ${esc(S.name)}</p></div></footer>`;
