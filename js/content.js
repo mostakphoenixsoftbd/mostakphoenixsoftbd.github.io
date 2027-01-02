@@ -26,10 +26,10 @@ window.SITE = {
     ["DU profile", "https://www.du.ac.bd/faculty/faculty_details/ictcell/4322"]
   ],
   about: [
-    "I am an applied researcher in trustworthy health AI. My work focuses on explainable, privacy-preserving (federated) and adversarially robust clinical decision support on multimodal data: electronic health records, chest radiographs, ECG and clinical text.",
-    "I am also Additional Director of the ICT Cell at the University of Dhaka, where I lead four teams that deliver university-wide systems for over 45,000 students.",
-    "My research goal is to build trustworthy, deployable AI for clinical care."
+    "I am Additional Director of the ICT Cell at the University of Dhaka, where I lead four teams delivering university-wide systems for over 45,000 students. My research covers explainable, privacy-preserving (federated) and adversarially robust clinical decision support using electronic health records, chest radiographs, ECG and clinical text. I have co-authored one peer-reviewed IEEE conference paper and posted four preprints as first author. I received a fully funded offer for the MS in Computer Science at the University of Minnesota Duluth (deferred to Fall 2027), with a graduate teaching assistantship, tuition waiver and health insurance coverage. My goal is to build trustworthy, deployable AI for clinical care."
   ],
+  // Keyword tags shown under the About paragraph.
+  keywords: ["Health AI", "Explainable AI", "Federated Learning", "Privacy-Preserving AI", "Clinical Decision Support", "Adversarial Robustness", "Reinforcement Learning", "Causal Inference", "Multimodal Deep Learning", "IoMT Security", "Medical Image Analysis"],
   agenda: "My research agenda is to develop trustworthy federated AI for IoT-enabled smart hospitals: models that learn across institutions without sharing patient data, explain their predictions to clinicians, and stay secure on connected medical devices.",
   interests: ["Explainable AI for healthcare", "Federated and privacy-preserving learning", "Clinical decision support", "Adversarial robustness of medical AI", "Reinforcement learning and causal inference", "Multimodal deep learning", "Internet of Medical Things security", "Medical image analysis"],
   news: [
@@ -57,13 +57,31 @@ window.SITE = {
     ]
   },
   // featured: true shows the project on the home page too.
+  // Each project shows its "diagram" (rows of boxes). To use a picture instead, add image: "images/name.png".
   projects: [
-    { title: "Blockchain-gated federated learning", area: "Privacy-preserving AI", featured: true, text: "A smart contract on a local test chain admits hospital models by peer validation. Tested on simulated four-site consortia from a single academic centre, under seven attack scenarios.", tags: ["Solidity", "Federated learning"], link: "https://github.com/mostakphoenixsoftbd/Blockchain-Enabled-Federated-Ensemble-Framework" },
-    { title: "Lung cancer and heart failure detection", area: "Explainable AI", featured: true, text: "Multimodal models on routine MIMIC-IV data with explainability checks and a simulated five-site federated evaluation. Single-centre and retrospective; external validation is still needed.", tags: ["MIMIC-IV", "Multimodal fusion"], link: "" },
-    { title: "Robustness of clinical decision support", area: "Medical AI security", featured: true, text: "Benchmark of adversarial attacks and defences across chest radiographs, ECG and ICU data, reported as clinically readable decision-flip rates. Manuscript in preparation.", tags: ["Adversarial ML", "Benchmark"], link: "https://github.com/mostakphoenixsoftbd/Robust-and-Secure-Medical-AI-in-Clinical-Decision" },
-    { title: "Post-surgical decision support", area: "Reinforcement learning", text: "Explainable multimodal framework with offline reinforcement learning, evaluated on a controlled synthetic benchmark. No clinical validity is claimed.", tags: ["Conservative Q-learning"], link: "https://github.com/mostakphoenixsoftbd/post-surgical-clinical-decision-support" },
-    { title: "Radiology report generation", area: "Vision-language models", text: "Comparison of CNN-RNN, Swin-BERT and MedGemma-4B on report quality and clinical measures, including hallucination rate. Preprint posted; not yet peer reviewed.", tags: ["MIMIC-CXR"], link: "https://github.com/mostakphoenixsoftbd/vlm-rediology-report-generation" },
-    { title: "University of Dhaka digital systems", area: "Software engineering", text: "Leading university automation: ERP implementation, web applications, cloud platforms and databases. Earlier designed and maintained the main university web portal.", tags: ["ERP", "Web applications", "Cloud"], link: "" }
+    { title: "Blockchain-gated federated learning", diagram: [["Site A", "Site B", "Site C", "Site D"], ["Smart contract check"], ["Federated ensemble"], ["Mortality prediction"]], area: "Privacy-preserving AI", featured: true, text: "A smart contract on a local test chain admits hospital models by peer validation. Tested on simulated four-site consortia from a single academic centre, under seven attack scenarios.", tags: ["Solidity", "Federated learning"], link: "https://github.com/mostakphoenixsoftbd/Blockchain-Enabled-Federated-Ensemble-Framework" },
+    { title: "Lung cancer and heart failure detection", diagram: [["Routine MIMIC-IV data"], ["Multimodal fusion"], ["Lung cancer", "Heart failure"], ["Explainability checks"]], area: "Explainable AI", featured: true, text: "Multimodal models on routine MIMIC-IV data with explainability checks and a simulated five-site federated evaluation. Single-centre and retrospective; external validation is still needed.", tags: ["MIMIC-IV", "Multimodal fusion"], link: "" },
+    { title: "Robustness of clinical decision support", diagram: [["X-ray", "ECG", "ICU"], ["Adversarial attacks"], ["Defences"], ["Decision-flip rate"]], area: "Medical AI security", featured: true, text: "Benchmark of adversarial attacks and defences across chest radiographs, ECG and ICU data, reported as clinically readable decision-flip rates. Manuscript in preparation.", tags: ["Adversarial ML", "Benchmark"], link: "https://github.com/mostakphoenixsoftbd/Robust-and-Secure-Medical-AI-in-Clinical-Decision" },
+    { title: "Post-surgical decision support", diagram: [["Multimodal data"], ["Explainable model"], ["Offline RL"], ["Decision support"]], area: "Reinforcement learning", text: "Explainable multimodal framework with offline reinforcement learning, evaluated on a controlled synthetic benchmark. No clinical validity is claimed.", tags: ["Conservative Q-learning"], link: "https://github.com/mostakphoenixsoftbd/post-surgical-clinical-decision-support" },
+    { title: "Radiology report generation", diagram: [["Chest X-ray"], ["CNN-RNN", "Swin-BERT", "MedGemma"], ["Report"], ["Quality checks"]], area: "Vision-language models", text: "Comparison of CNN-RNN, Swin-BERT and MedGemma-4B on report quality and clinical measures, including hallucination rate. Preprint posted; not yet peer reviewed.", tags: ["MIMIC-CXR"], link: "https://github.com/mostakphoenixsoftbd/vlm-rediology-report-generation" },
+    { title: "University of Dhaka digital systems", diagram: [["ERP", "Web", "Cloud"], ["Databases"], ["University services"]], area: "Software engineering", text: "Leading university automation: ERP implementation, web applications, cloud platforms and databases. Earlier designed and maintained the main university web portal.", tags: ["ERP", "Web applications", "Cloud"], link: "" }
+  ],
+  // Employment cards on the home page. Newest first.
+  employment: [
+    { title: "Additional Director, ICT Cell", org: "University of Dhaka", dates: "2023 – Present", place: "Dhaka, Bangladesh", points: [
+      "Lead university automation and ICT infrastructure modernization.",
+      "Manage four teams: Software Development, Network Infrastructure, Administrative and Customer Support.",
+      "Oversee ERP implementation, web applications, cloud platforms, databases and digital services, and deliver ICT training for faculty and staff." ] },
+    { title: "Senior Web Programmer cum Webmaster", org: "University of Dhaka", dates: "2015 – 2023", place: "Dhaka, Bangladesh", points: [
+      "Managed university-wide ICT operations, web development, and server and database administration.",
+      "Designed and maintained the DU main web portal and core automation modules." ] },
+    { title: "Web Programmer cum Webmaster", org: "University of Dhaka", dates: "2009 – 2015", place: "Dhaka, Bangladesh", points: [
+      "Managed web development and server and database administration, and maintained university web portals.",
+      "Provided IT training to students, staff and faculty." ] }
+  ],
+  // Awards and scholarships on the home page: [name, organisation, year]. Newest first.
+  awards: [
+    ["Graduate Teaching Assistantship offer with tuition waiver, MS in Computer Science (deferred to Fall 2027)", "University of Minnesota Duluth", "2026"]
   ],
   experience: [
     ["2023 – Present", "Additional Director, ICT Cell, University of Dhaka", "Lead university automation and ICT modernization; manage software, network, administrative and support teams."],

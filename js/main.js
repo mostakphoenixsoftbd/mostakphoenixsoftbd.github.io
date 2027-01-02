@@ -23,12 +23,36 @@
     </svg>
     <figcaption>Federated learning: model updates move, patient records do not.</figcaption></figure>`;
 
+  // Small method diagram for a project card: rows of boxes, top to bottom.
+  const diagram = rows => {
+    const h = 150 / (rows.length || 1);
+    return `<svg viewBox="0 0 180 150" aria-hidden="true">${rows.map((row, i) => {
+      const w = 172 / row.length;
+      return (i ? `<path d="M90 ${i * h - 5}v10"/>` : "") + row.map((t, j) => `<rect x="${4 + j * w + 1.5}" y="${i * h + 5}" width="${w - 3}" height="${h - 10}" rx="4"/>
+        <text x="${4 + j * w + w / 2}" y="${i * h + h / 2 + 3}"${row.length > 2 ? ' class="small"' : ""}>${esc(t)}</text>`).join("");
+    }).join("")}</svg>`;
+  };
+
+  // Home page list: preprints (newest first), then peer-reviewed papers. Drafts without a venue are left out.
+  const pubs = Object.entries(S.publications).sort(([a], [b]) => b.startsWith("Preprints") - a.startsWith("Preprints"))
+    .flatMap(([group, list]) => list.filter(p => p.venue).map(p => [p, group.startsWith("Preprints")]));
+
   const views = {
     home: () => `
-      <div class="prose">${S.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
+      <section class="jobs"><h2>Employment <span>${S.employment.length}</span></h2>${S.employment.map(j => `<article>
+        <div class="job-head"><div><h3>${esc(j.title)}</h3><p class="org">${esc(j.org)}</p></div><p class="when">${esc(j.dates)}<br><span>${esc(j.place)}</span></p></div>
+        <ul>${j.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</section>
+      <section class="jobs picks"><h2>Selected Projects <span>${S.projects.length}</span></h2>${S.projects.map(p => `<article>
+        <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="">` : diagram(p.diagram || [])}</div>
+        <div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${tags(p.tags)}${p.link ? `<p class="more">${ext("View Code", p.link)}</p>` : ""}</div></article>`).join("")}</section>
+      <section class="jobs pubs"><h2>Publications <span>${pubs.length}</span></h2>${pubs.map(([p, pre], i) => `<article>
+        <p class="num">[${i + 1}]</p><div><h3>${p.links ? ext(p.title, p.links[0][1]) : esc(p.title)}</h3>
+        <p class="authors">${esc(p.authors).replace("Mostak Ahmed", "<b>Mostak Ahmed</b>")}</p>
+        <p class="venue">${esc(p.venue.replace(/\.$/, ""))}${pre ? " · Preprint, not peer reviewed" : ""}</p></div></article>`).join("")}</section>
+      <section class="jobs awards"><h2>Awards &amp; Scholarships <span>${S.awards.length}</span></h2>${S.awards.map(([name, org, year]) => `<article>
+        <p><b>${esc(name)}</b> — ${esc(org)} (${esc(year)})</p></article>`).join("")}</section>
       ${band("Research", `<p class="statement">${esc(S.agenda)}</p>${federation}
         <ul class="columns">${S.interests.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`)}
-      ${band("Selected work", projects(S.projects.filter(p => p.featured)) + `<p><a class="arrow" href="projects.html">All projects</a></p>`)}
       ${band("News", `<ol class="timeline">${S.news.map(([d, t, u]) => `<li><span class="when">${esc(d)}</span><div><p>${esc(t)} ${u ? ext("Read", u) : ""}</p></div></li>`).join("")}</ol>`)}`,
     publications: () => `` + Object.entries(S.publications).map(([group, list]) =>
       section(esc(group), list.map(p => `<article class="paper${p.venue ? "" : " draft"}"><h3>${esc(p.title)}</h3>
@@ -60,7 +84,8 @@
   const portrait = S.photo ? `<img class="portrait" src="${esc(S.photo)}" width="190" height="200" alt="Portrait of ${esc(S.name)}">` : "";
   const current = nav.find(n => n[0] === page);
   const intro = page === "home"
-    ? `<h1>About</h1><p class="headline">${esc(S.headline)}</p><p class="tagline">${esc(S.tagline)}</p>
+    ? `<h1>About</h1><p class="headline">${esc(S.headline)}</p>
+      <div class="about-box">${S.about.map(t => `<p>${esc(t)}</p>`).join("")}${tags(S.keywords)}</div><p class="tagline">${esc(S.tagline)}</p>
       <dl class="figures">${S.figures.map(([n, l]) => `<div><dt>${esc(n)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>`
     : `<h1>${current[2]}</h1>${page === "resume" ? `<p class="printname">${esc(S.name)} · ${esc(S.role.join(", "))} · ${esc(S.email)}</p>` : ""}`;
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
