@@ -7,11 +7,6 @@
   const tags = list => `<ul class="tags">${list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
   const section = (title, body) => `<section class="band"><h2>${title}</h2><div>${body}</div></section>`;
   const band = section;
-  const timeline = rows => `<ol class="timeline">${rows.map(([when, what, more]) =>
-    `<li><span class="when">${esc(when)}</span><div><strong>${esc(what)}</strong><p>${esc(more)}</p></div></li>`).join("")}</ol>`;
-  const projects = list => `<div class="projects">${list.map(p => `<article><p class="area">${esc(p.area)}</p>
-    <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${tags(p.tags)}${p.link ? `<p class="more">${ext("View code", p.link)}</p>` : ""}</article>`).join("")}</div>`;
-
   // Signature drawing: models travel between sites, patient data stays.
   const federation = `<figure class="federation">
     <svg viewBox="0 0 360 170" role="img" aria-label="Three hospitals send model updates to a shared model. Patient data stays at each hospital.">
@@ -37,37 +32,54 @@
   const pubs = Object.entries(S.publications).sort(([a], [b]) => b.startsWith("Preprints") - a.startsWith("Preprints"))
     .flatMap(([group, list]) => list.filter(p => p.venue).map(p => [p, group.startsWith("Preprints")]));
 
+  // Cards shared by the home page and the inner pages.
+  const block = (title, count, cls, body) => `<section class="jobs ${cls}"><h2>${title}${count ? ` <span>${count}</span>` : ""}</h2>${body}</section>`;
+  const jobCard = j => `<article>
+    <div class="job-head"><div><h3>${esc(j.title)}</h3>${j.org ? `<p class="org">${esc(j.org)}</p>` : ""}</div><p class="when">${esc(j.dates)}${j.place ? `<br><span>${esc(j.place)}</span>` : ""}</p></div>
+    <ul>${j.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`;
+  const projectCard = p => `<article>
+        <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} diagram">` : diagram(p.diagram || [])}</div>
+        <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${tags(p.tags)}${p.link ? `<p class="more"><a href="${esc(p.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>View Code</a></p>` : ""}</div></article>`;
+  const pubCard = (p, i, note) => `<article>
+    <p class="num">[${i}]</p><div><h3>${p.links ? ext(p.title, p.links[0][1]) : esc(p.title)}</h3>
+    ${p.authors ? `<p class="authors">${esc(p.authors).replace("Mostak Ahmed", "<b>Mostak Ahmed</b>")}</p>` : ""}
+    ${p.venue ? `<p class="venue">${esc(p.venue.replace(/\.$/, ""))}${note || ""}</p>` : ""}
+    ${note === undefined && p.links ? `<p class="paper-links">${p.links.map(l => ext(...l)).join("")}</p>` : ""}</div></article>`;
+  const employment = title => block(title, S.employment.length, "", S.employment.map(jobCard).join(""));
+  const publicationList = () => block("Publications", pubs.length, "pubs", pubs.map(([p, pre], i) => pubCard(p, i + 1, pre ? " · Preprint, not peer reviewed" : "")).join(""));
+  const awards = () => block("Awards &amp; Scholarships", S.awards.length, "awards", S.awards.map(([name, org, year]) => `<article>
+    <p><b>${esc(name)}</b> — ${esc(org)} (${esc(year)})</p></article>`).join(""));
+
   const views = {
     home: () => `
-      <section class="jobs"><h2>Employment <span>${S.employment.length}</span></h2>${S.employment.map(j => `<article>
-        <div class="job-head"><div><h3>${esc(j.title)}</h3><p class="org">${esc(j.org)}</p></div><p class="when">${esc(j.dates)}<br><span>${esc(j.place)}</span></p></div>
-        <ul>${j.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`).join("")}</section>
-      <section class="jobs picks"><h2>Selected Projects <span>${S.projects.length}</span></h2>${S.projects.map(p => `<article>
-        <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} diagram">` : diagram(p.diagram || [])}</div>
-        <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${tags(p.tags)}${p.link ? `<p class="more"><a href="${esc(p.link)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>View Code</a></p>` : ""}</div></article>`).join("")}</section>
-      <section class="jobs pubs"><h2>Publications <span>${pubs.length}</span></h2>${pubs.map(([p, pre], i) => `<article>
-        <p class="num">[${i + 1}]</p><div><h3>${p.links ? ext(p.title, p.links[0][1]) : esc(p.title)}</h3>
-        <p class="authors">${esc(p.authors).replace("Mostak Ahmed", "<b>Mostak Ahmed</b>")}</p>
-        <p class="venue">${esc(p.venue.replace(/\.$/, ""))}${pre ? " · Preprint, not peer reviewed" : ""}</p></div></article>`).join("")}</section>
-      <section class="jobs awards"><h2>Awards &amp; Scholarships <span>${S.awards.length}</span></h2>${S.awards.map(([name, org, year]) => `<article>
-        <p><b>${esc(name)}</b> — ${esc(org)} (${esc(year)})</p></article>`).join("")}</section>
+      ${employment("Employment")}
+      ${block("Selected Projects", S.projects.length, "picks", S.projects.map(projectCard).join(""))}
+      ${publicationList()}
+      ${awards()}
       ${band("Research", `<p class="statement">${esc(S.agenda)}</p>${federation}
         `)}
       ${band("News", `<ol class="timeline">${S.news.map(([d, t, u]) => `<li><span class="when">${esc(d)}</span><div><p>${esc(t)} ${u ? ext("Read", u) : ""}</p></div></li>`).join("")}</ol>`)}`,
-    publications: () => `` + Object.entries(S.publications).map(([group, list]) =>
-      section(esc(group), list.map(p => `<article class="paper${p.venue ? "" : " draft"}"><h3>${esc(p.title)}</h3>
-        ${p.authors ? `<p class="authors">${esc(p.authors).replace("Mostak Ahmed", "<b>Mostak Ahmed</b>")}</p>` : ""}
-        ${p.venue ? `<p class="venue">${esc(p.venue)}</p>` : ""}
-        ${p.links ? `<p class="paper-links">${p.links.map(l => ext(...l)).join("")}</p>` : ""}</article>`).join(""))).join(""),
-    projects: () => `<h2 class="vh">All projects</h2>${projects(S.projects)}`,
-    resume: () => `<p><button type="button" id="print">Print or save as PDF</button></p>
-      ${section("Experience", timeline(S.experience))}
-      ${section("Education", timeline(S.education))}
-      ${section("Publications", `<ul>${Object.entries(S.publications).filter(([g]) => !g.startsWith("Manuscripts")).flatMap(([g, l]) => l.map(p => `<li>${esc(p.authors)}. ${esc(p.title)}. ${esc(p.venue)}${g.startsWith("Preprints") ? " (Preprint, not peer reviewed.)" : ""}${p.links ? " " + ext(p.links[0][1], p.links[0][1]) : ""}</li>`)).join("")}</ul>`)}
-      ${section("Skills", `<dl>${Object.entries(S.skills).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`)}
-      ${section("Service and memberships", `<ul>${S.service.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`)}
-      <p><a href="publications.html">All publications</a></p>`,
-    contact: () => section("Email", `<p>Write to me about research or collaboration.</p>
+    publications: () => {
+      let n = 0;
+      return Object.entries(S.publications).sort(([a], [b]) => b.startsWith("Preprints") - a.startsWith("Preprints"))
+        .map(([group, list]) => block(esc(group), list.length, "pubs", list.map(p => pubCard(p, ++n)).join(""))).join("");
+    },
+    projects: () => `<div class="jobs picks">${S.projects.map(projectCard).join("")}</div>`,
+    resume: () => {
+      // Research roles are in "experience" only; posts at the university come from "employment".
+      const research = S.experience.filter(([, what]) => !what.includes("University of Dhaka"));
+      return `<p><button type="button" id="print">Print or save as PDF</button></p>
+      ${employment("Employment")}
+      ${block("Research experience", research.length, "", research.map(([dates, title, text]) => jobCard({ title, org: "", dates, points: [text] })).join(""))}
+      ${block("Education", S.education.length, "", S.education.map(([dates, title, org]) => jobCard({ title, org, dates, points: [] })).join(""))}
+      ${publicationList()}
+      ${awards()}
+      ${block("Research interests", 0, "", `<article>${tags(S.keywords)}</article>`)}
+      ${block("Skills", 0, "", `<article><dl>${Object.entries(S.skills).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></article>`)}
+      ${block("Service and memberships", 0, "", `<article><ul>${S.service.map(t => `<li>${esc(t)}</li>`).join("")}</ul></article>`)}
+      <p><a href="publications.html">All publications</a></p>`;
+    },
+    contact: () => block("Email", 0, "contact", `<article><p>Write to me about research or collaboration.</p>
       <form id="contact">
         <label>Your name<input name="name" autocomplete="name" required></label>
         <label>Your email<input name="email" type="email" autocomplete="email" required></label>
@@ -75,7 +87,7 @@
         <button type="submit">${S.formEndpoint ? "Send message" : "Open in email app"}</button>
         <p id="status" role="status"></p>
       </form>
-      <p>Or email <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> directly.</p>`)
+      <p>Or email <a href="mailto:${esc(S.email)}">${esc(S.email)}</a> directly.</p></article>`)
   };
 
   const nav = [["home", "index.html", "Home"], ["publications", "publications.html", "Publications"], ["projects", "projects.html", "Projects"], ["resume", "resume.html", "Resume"], ["contact", "contact.html", "Contact"]];
