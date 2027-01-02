@@ -51,6 +51,7 @@ window.SITE = {
       { title: "An Explainable Multimodal AI Framework with Reinforcement Learning for Post-Surgical Clinical Decision Support", authors: "Mostak Ahmed, Faisal Ahmed, Shirajum Munira Mow, Papeya Akter Taha, Sanchayan Barua, Md Mostafizur Rahman, Al Rafy, Sadnan Mohosin Mondol, Mohammad Imtiaz Faisal", venue: "medRxiv, 2026. Evaluated on a controlled synthetic benchmark; no clinical validity claimed.", links: [["DOI", "https://doi.org/10.64898/2026.06.08.26355217"]] }
     ],
     "Manuscripts in preparation": [
+      { title: "Data-Driven Approach for Predicting Osteoporosis Disease Risk" },
       { title: "A Trustworthy Edge-Cloud Framework for Early Heart Failure Prediction Using MIMIC-IV" },
       { title: "End-to-End Deep Learning Frameworks for Personalized Treatment Planning in Oncology" },
       { title: "Robust and Secure Medical AI: Systematic Mitigation of Adversarial Attacks in Clinical Decision Support Systems" },
